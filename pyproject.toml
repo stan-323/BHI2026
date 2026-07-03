@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bhi2026"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "scikit-learn>=1.1", "matplotlib>=3.6", "pandas>=1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bhi2026 = ["ieee_trans.mplstyle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::sklearn.exceptions.ConvergenceWarning"]
